@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion - Tư Vấn 4 Mùa</title>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: #f0f2f5; color: #333; }
+        
+        /* Header */
+        header { background: #1a1a1a; color: white; padding: 15px; text-align: center; position: fixed; width: 100%; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+        
+        /* Banner */
+        .banner { 
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1445205170230-053b830c6050?w=1200');
+            height: 50vh; background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; margin-top: 50px;
+        }
+
+        /* Danh mục mùa */
+        .nav-seasons { background: white; padding: 20px; text-align: center; position: sticky; top: 60px; z-index: 999; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .nav-seasons a { text-decoration: none; color: #555; font-weight: bold; margin: 0 15px; transition: 0.3s; padding: 5px 10px; }
+        .nav-seasons a:hover { color: #e67e22; border-bottom: 2px solid #e67e22; }
+
+        section { padding: 80px 20px; max-width: 1100px; margin: auto; text-align: center; border-bottom: 1px solid #ddd; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 30px; }
+        
+        .card { background: white; padding: 15px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); transition: 0.3s; }
+        .card:hover { transform: translateY(-10px); }
+        .card img { width: 100%; height: 350px; object-fit: cover; border-radius: 10px; background-color: #eee; }
+
+        .btn { display: inline-block; background: #e67e22; color: white; padding: 12px 25px; text-decoration: none; border-radius: 25px; margin-top: 15px; cursor: pointer; border: none; font-weight: bold; transition: 0.3s; }
+        .btn:hover { background: #d35400; box-shadow: 0 4px 12px rgba(230, 126, 34, 0.4); }
+
+        /* Modal Kết quả */
+        #resultModal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 2000; justify-content: center; align-items: center; }
+        .modal-content { background: white; padding: 40px; border-radius: 20px; max-width: 500px; text-align: center; position: relative; animation: zoomIn 0.3s ease; border: 5px solid #e67e22; }
+        @keyframes zoomIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 25px; cursor: pointer; color: #999; }
+        
+        footer { padding: 30px; text-align: center; background: #1a1a1a; color: white; }
+    </style>
+</head>
+<body>
+
+<header><h2>FASHION - 4 SEASONS GUIDE</h2></header>
+
+<div class="banner">
+    <h1 style="font-size: 3.5rem;">Cẩm Nang 4 Mùa</h1>
+    <p>Thời trang thay đổi, nhưng phong cách là mãi mãi okk!!</p>
+</div>
+
+<div class="nav-seasons">
+    <a href="#xuan">🌸 Mùa Xuân</a>
+    <a href="#he">☀️ Mùa Hè</a>
+    <a href="#thu">🍂 Mùa Thu</a>
+    <a href="#dong">❄️ Mùa Đông</a>
+</div>
+
+<section id="xuan">
+    <h2 style="color: #ff85a2;">🌸 Gợi Ý Mùa Xuân (Tươi Mới)</h2>
+    <div class="grid">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?q=80&w=500&auto=format&fit=crop" alt="Nam Thanh Lịch">
+            <h3>Nam - Thanh Lịch</h3>
+            <button class="btn" onclick="showResult('Nam', 'Mùa Xuân', 'Sơ mi denim nhẹ hoặc áo khoác bomber mỏng phối cùng quần kaki màu be. Một đôi giày lười (Loafer) sẽ giúp bạn trông cực kỳ thanh lịch!')">Xem Gợi Ý</button>
+        </div>
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1492633423870-43d1cd2775eb?q=80&w=500&auto=format&fit=crop" alt="Nữ Dịu Dàng">
+            <h3>Nữ - Dịu Dàng</h3>
+            <button class="btn" onclick="showResult('Nữ', 'Mùa Xuân', 'Váy hoa nhí dáng dài hoặc chân váy xếp ly kết hợp cùng áo cardigan mỏng. Hãy chọn tone màu Pastel như hồng nhạt hoặc xanh mint nhé!')">Xem Gợi Ý</button>
+        </div>
+    </div>
+</section>
+
+<section id="he" style="background: #fffaf0;">
+    <h2 style="color: #f39c12;">☀️ Gợi Ý Mùa Hè (Năng Động)</h2>
+    <div class="grid">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=500">
+            <h3>Nam - Thoáng Mát</h3>
+            <button class="btn" onclick="showResult('Nam', 'Mùa Hè', 'Áo Polo hoặc áo thun Oversize chất liệu cotton thấm hút. Phối cùng quần short túi hộp và dép Sandal hoặc Sneaker trắng.')">Xem Gợi Ý</button>
+        </div>
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500">
+            <h3>Nữ - Quyến Rũ</h3>
+            <button class="btn" onclick="showResult('Nữ', 'Mùa Hè', 'Áo hai dây phối cùng quần ống rộng (Palazzo) vải linen mát mẻ. Đừng quên nón cói và kính râm để bảo vệ làn da!')">Xem Gợi Ý</button>
+        </div>
+    </div>
+</section>
+
+<section id="thu">
+    <h2 style="color: #d35400;">🍂 Gợi Ý Mùa Thu (Lãng Mạn)</h2>
+    <div class="grid">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=500">
+            <h3>Nam - Lãng Tử</h3>
+            <button class="btn" onclick="showResult('Nam', 'Mùa Thu', 'Áo sơ mi caro khoác ngoài áo thun, phối cùng quần Jean tối màu. Một chiếc áo Hoodie mỏng cũng là lựa chọn tuyệt vời cho tối se lạnh.')">Xem Gợi Ý</button>
+        </div>
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500">
+            <h3>Nữ - Cổ Điển</h3>
+            <button class="btn" onclick="showResult('Nữ', 'Mùa Thu', 'Áo Blazer phối cùng áo thun trắng và quần Jean. Tone màu cam đất, nâu hoặc đỏ rượu sẽ làm bạn cực kỳ cuốn hút trong mùa này.')">Xem Gợi Ý</button>
+        </div>
+    </div>
+</section>
+
+<section id="dong" style="background: #f0f8ff;">
+    <h2 style="color: #2980b9;">❄️ Gợi Ý Mùa Đông (Ấm Áp)</h2>
+    <div class="grid">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500">
+            <h3>Nam - Mạnh Mẽ</h3>
+            <button class="btn" onclick="showResult('Nam', 'Mùa Đông', 'Áo khoác Puffer (áo phao) hoặc áo khoác da lót lông. Đeo thêm khăn len và găng tay nếu nhiệt độ xuống thấp.')">Xem Gợi Ý</button>
+        </div>
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500">
+            <h3>Nữ - Sang Trọng</h3>
+            <button class="btn" onclick="showResult('Nữ', 'Mùa Đông', 'Áo khoác dạ dáng dài, boots cao cổ và áo len cổ lọ. Một set đồ vừa ấm áp vừa tôn dáng tuyệt đối.')">Xem Gợi Ý</button>
+        </div>
+    </div>
+</section>
+
+<div id="resultModal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <h2 id="resTitle" style="color: #e67e22; margin-top: 0;"></h2>
+        <div style="width: 50px; height: 3px; background: #e67e22; margin: 10px auto 20px;"></div>
+        <p id="resDesc" style="font-size: 1.1rem; line-height: 1.8; color: #444;"></p>
+        <button class="btn" onclick="closeModal()">Đã Hiểu!</button>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 Fashion Advisor - Chuyên gia phong cách của bạn</p>
+</footer>
+
+<script>
+    function showResult(gender, season, advice) {
+        document.getElementById('resTitle').innerText = "Tư Vấn: " + gender + " - " + season;
+        document.getElementById('resDesc').innerText = advice;
+        document.getElementById('resultModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('resultModal').style.display = 'none';
+    }
+
+    window.onclick = function(event) {
+        if (event.target == document.getElementById('resultModal')) {
+            closeModal();
+        }
+    }
+</script>
+
+</body>
+</html>
